@@ -1,14 +1,27 @@
-*.tar
-*.tar.*
-*.jar
-*.exe
-*.msi
-*.deb
-*.zip
-*.tgz
-*.log
-*.log.*
-*.sig
+# === Global Linux / OS Trash ===
+.directory
+.Trash-*
+.fuse_hidden*
+.nfs*
+*.swp
+*~
 
-pkg/
-src/
+# === Hyprland / Wayland Specific Noise ===
+# Ignore crash logs and state files that auto-generate
+*.log
+hyprland.log
+.serverauth.*
+
+# === Critical Security Blocks ===
+# Never allow credentials or local SSH config to accidentally get tracked
+.ssh/
+.gnupg/
+*history
+.bash_history
+.zsh_history
+
+# === App Cache & Runtime Pollution ===
+# Some apps dump localized machine-specific states here
+.config/dconf/
+.config/pulse/
+.config/asoundstate
